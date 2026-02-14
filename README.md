@@ -1,59 +1,46 @@
-Scalable E-Commerce Data Lakehouse: From Raw Data to Business Intelligence
+# 🚀 Scalable E-Commerce Data Lakehouse
+### **Automated ETL Pipeline & Analytical Modeling**
 
-Hey there! This project is a deep dive into building a Modern Data Lakehouse. Instead of just moving data from point A to point B, I wanted to build a system that mirrors how top-tier companies like Amazon or Intuit handle their data: Scalable, Clean, and Ready for Analytics.
+---
 
-I’ve moved away from the "Traditional ETL" (which can be rigid and expensive) and implemented a Medallion Architecture. This ensures that even if the raw data is messy, the business insights remain 100% accurate.
+## **Project Overview**
+This project is a deep-dive into building a **Modern Data Lakehouse**. Instead of just moving data, I built a system that mirrors how top-tier tech companies handle data: **Scalable, Clean, and Ready for Analytics.** I implemented a **Medallion Architecture** (Bronze, Silver, Gold) to ensure that even if the raw data is messy, the final business insights remain 100% accurate.
 
-Tools Required :
+---
 
-I chose these specific tools because they balance heavy-duty processing power with cost-effective cloud storage:
+## **Tools Used**
+I chose these tools because they balance heavy-duty processing power with cost-effective cloud storage:
 
-Compute: Apache Spark (PySpark) via Google Colab Pro—perfect for distributed processing.
+* **Compute Engine:** Apache Spark (PySpark) via Google Colab Pro.
+* **Storage Layer:** AWS S3 (The backbone of our Data Lake).
+* **Data Governance:** AWS Glue (Automated Cataloging & Schema discovery).
+* **Analytics Layer:** Amazon Athena (Serverless SQL queries).
 
-Storage: AWS S3—the backbone of our Data Lake.
+---
 
-Governance: AWS Glue—used to crawl our data and build a searchable schema.
-
-Analytics: Amazon Athena—allowing us to query our S3 files using standard SQL.
-
-The Architecture : 
-
+## **The Architecture**
 I organized the S3 bucket into three distinct zones to ensure data integrity:
 
-bronze/ (The Raw Zone): This is where the "untouched" CSV files land. It’s our permanent record of what the data looked like at the source.
+* **Bronze (Raw Zone):** Stores untouched CSV files. This is our "Single Source of Truth."
+* **Silver (Cleaned Zone):** Spark handles deduplication, null-value removal, and converts files to **Parquet** format.
+* **Gold (Insight Zone):** Final aggregated tables (e.g., Daily Revenue) ready for business dashboards.
 
-silver/ (The Cleaned Zone): Here, Spark does the heavy lifting. We remove duplicates, fix null values, and convert everything to Parquet format for better performance.
+---
 
-gold/ (The Insight Zone): This is the high-value layer. We join multiple tables to create business-ready datasets, like daily revenue reports.
+## **Engineering Workflow**
+I’ve broken the system down into functional scripts for better maintainability:
 
+1.  **`environment_setup.py`**: Configures the secure handshake between Spark and AWS S3.
+2.  **`data_cleansing_standardization.py`**: Runs schema enforcement and data quality checks to move data from Bronze to Silver.
+3.  **`data_transformation_analytics.py`**: Executes relational joins and calculates complex business metrics for the Gold layer.
+4.  **`validation_queries.sql`**: SQL scripts used to verify warehouse accuracy within Amazon Athena.
 
-Project Roadmap :
+---
 
-1. scripts/environment_setup.py
-This is the "handshake" between the local environment and the cloud. It initializes the Spark Session and securely configures the AWS Hadoop connectors so Spark can read/write directly to S3.
+## **How to Run This Project**
+* **Step 1:** Upload your raw e-commerce CSVs into the S3 `bronze/` folder.
+* **Step 2:** Execute the cleansing script to standardize the data into Parquet.
+* **Step 3:** Run the transformation script to generate business reports.
+* **Step 4:** Run the AWS Glue Crawler to make the data searchable via SQL in Athena.
 
-2. scripts/data_cleansing_standardization.py
-This is where the "Engineering" happens.
-
-Schema Enforcement: Ensuring data types are correct.
-
-Deduplication: Removing redundant records to keep the data lean.
-
-Standardization: Converting string dates into actual Timestamp objects.
-
-3. scripts/data_transformation_analytics.py
-This script focuses on Relational Logic. It joins the Orders and Items datasets to calculate aggregate business metrics (like Revenue) and saves them in the Gold layer.
-
-4. sql/validation_queries.sql
-A collection of SQL scripts used in Amazon Athena to verify that our pipeline produced the correct results.
-
-How to Use This :
-
-
-Upload your raw CSVs to the bronze/ folder.
-
-Run the Cleansing script to populate the silver/ layer.
-
-Run the Transformation script to generate the gold/ report.
-
-Run the AWS Glue Crawler to see your data appear as a SQL table in Athena.
+---
